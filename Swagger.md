@@ -1,8 +1,7 @@
+![images](https://user-images.githubusercontent.com/18433640/44302747-3ec8ad80-a36a-11e8-99be-799c48d3e66d.png)
 # Swagger?
-<img width="1180" alt="screen shot 2018-08-11 at 18 03 46" src="https://user-images.githubusercontent.com/18433640/44302732-f14c4080-a369-11e8-8c76-0bab09c1192a.png">
 
 APIで作業したことがあるならば、あなたはSwaggerについて聞いたことがあります。Swaggerは、OpenAPI仕様（OAS）を使用してAPIを開発するための最も広く使用されているツールエコシステムです。Swaggerは、オープンソースとプロの両方のツールで構成されており、ほぼすべてのニーズとユースケースに対応しています。      
-<img width="445" alt="openapi" src="https://user-images.githubusercontent.com/18433640/44302735-fb6e3f00-a369-11e8-8ad8-36a111365fe0.png">
 
 #### 簡単な歴史の教訓 
 
