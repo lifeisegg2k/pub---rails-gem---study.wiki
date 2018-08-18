@@ -28,3 +28,6 @@ Available on:
   http://192.168.33.10:8080
 Hit CTRL-C to stop the server
 ```
+ブラウザで実行すれば
+<img width="1033" alt="screen shot 2018-08-19 at 5 07 43" src="https://user-images.githubusercontent.com/18433640/44302917-e5627d80-a36d-11e8-8656-cc7172cc84ee.png">
+
