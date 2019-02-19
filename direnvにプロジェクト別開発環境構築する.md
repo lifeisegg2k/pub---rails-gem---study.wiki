@@ -1,5 +1,5 @@
 # ルビー（Ruby）、Pythonの、ノード（Node）開発環境の構築
-
+[元文](https://www.44bits.io/ko/post/direnv_for_managing_directory_environment)
 ## はじめ
 コンピュータを使用している環境は大きくグラフィカルユーザーインターフェイス(GUI、Graphical User Interface)とコマンドラインインターフェイス(CLI、Command Line Interface)に分けます。プログラマやシステム管理者は、GUIに劣らずCLI環境を頻繁に使用します。シェルは、コマンドラインから対話的にコマンドを実行できるように支援するプログラムでCLIと同義といっていいほどの地位を持っています。
 
