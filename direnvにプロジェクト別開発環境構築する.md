@@ -36,28 +36,28 @@ $ direnv version
 ```
 次に、自分が使用しているシェルに該当する内容をシェルの設定ファイルに追加します。direnvは正式にBASH、ZSH、FISH、TCSH、Elvishをサポートします。
 ```shell
-## BASH -> ~/.bashrc에 아래 내용 추가
+## BASH -> ~/.bashrcの中に下の内容追加
 eval "$(direnv hook bash)"
 
-## ZSH -> ~/.zshrc에 아래 내용 추가
+## ZSH -> ~/.zshrcの中に下の内容追加
 eval "$(direnv hook zsh)"
 
-## FISH -> ~/.config/fish/config.fish에 아래 내용 추가
+## FISH -> ~/.config/fish/config.fishの中に下の内容追加
 eval (direnv hook fish)
 
-## TCSH -> ~/.cshrc에 아래 내용 추가
+## TCSH -> ~/.cshrcの中に下の内容追加
 eval `direnv hook tcsh`
 
-## Elvish -> 아래 내용 실행
+## Elvish -> 下の内容を実行
 $ direnv hook elvish > ~/.elvish/lib/direnv.elv
-## ~/.elvish/rc.elv에 아래 내용 추가
+## ~/.elvish/rc.elvの中に下の内容追加
 use direnv
 ```
 設定の追加後、シェルを再実行するとdirenvを使用することができます。
 
 さらに、シェルの設定ファイルにEDITOR環境変数を定義しておくと便利です。direnv edit .コマンドは、この環境変数に指定されたエディタを実行します。
 ```shell
-export EDITOR=emacs
+export EDITOR=vim
 ```
 
 ## direnvの基本的な使い方
@@ -80,7 +80,7 @@ $ touch .envrc
 direnv: error .envrc is blocked. Run `direnv allow` to approve its content.
 ```
 
-direnvは、**特定のディレクトリの特定のコンテンツ**の .envrcファイルに対して明示的に使用を許可していない場合は、このファイルを読み込みません。これは意図せず、不要なシェルスクリプトが実行されることを防止するためです。したがって.envrc、ファイルを追加または変更する場合は、明示的に使用を許可しなければならこのファイルを読み込みます。
+direnvは、_特定のディレクトリの特定のコンテンツ_の .envrcファイルに対して明示的に使用を許可していない場合は、このファイルを読み込みません。これは意図せず、不要なシェルスクリプトが実行されることを防止するためです。したがって.envrc、ファイルを追加または変更する場合は、明示的に使用を許可しなければならこのファイルを読み込みます。
 
 allowコマンドで、現在のディレクトリの.envrcファイルの使用を許可することができます。
 ```shell
@@ -162,7 +162,7 @@ HELLO=world
 また、環境変数が追加されたことを確認することができます。
 
 > ## direnv exec
-> direnvは、特定のディレクトリに移動しなくても、そのディレクトリの環境を使用できる`exec <DIR> <COMMAND>'コマンドを提供しています。
+> direnvは、特定のディレクトリに移動しなくても、そのディレクトリの環境を使用できる_exec <DIR> <COMMAND>_コマンドを提供しています。
 > ```shell
 > $ direnv exec ./direnv printenv | grep HELLO
 > direnv: loading direnv/.envrc
