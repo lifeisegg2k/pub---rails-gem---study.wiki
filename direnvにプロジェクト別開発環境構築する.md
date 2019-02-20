@@ -1,4 +1,4 @@
-# ルビー（Ruby）、Pythonの、ノード（Node）開発環境の構築
+# Ruby、Pythonの、ノード（Node）開発環境の構築
 [元文](https://www.44bits.io/ko/post/direnv_for_managing_directory_environment)
 ## はじめ
 コンピュータを使用している環境は大きくグラフィカルユーザーインターフェイス(GUI、Graphical User Interface)とコマンドラインインターフェイス(CLI、Command Line Interface)に分けます。プログラマやシステム管理者は、GUIに劣らずCLI環境を頻繁に使用します。シェルは、コマンドラインから対話的にコマンドを実行できるように支援するプログラムでCLIと同義といっていいほどの地位を持っています。
@@ -162,7 +162,7 @@ HELLO=world
 また、環境変数が追加されたことを確認することができます。
 
 > ## direnv exec
-> direnvは、特定のディレクトリに移動しなくても、そのディレクトリの環境を使用できる_exec <DIR> <COMMAND>_コマンドを提供しています。
+> direnvは、特定のディレクトリに移動しなくても、そのディレクトリの環境を使用できる `exec [DIR] [COMMAND]`コマンドを提供しています。
 > ```shell
 > $ direnv exec ./direnv printenv | grep HELLO
 > direnv: loading direnv/.envrc
@@ -172,7 +172,7 @@ HELLO=world
 
 ディレクトリごとに環境変数を追加する機能はシンプルですが、非常に強力です。
 
-例えば、2つのプロジェクトを同時に作業していると仮定してみましょう。両方のプロジェクトは、アマゾンウェブサービス(Amazon Web Service)を使用するが、別のAWSアカウントの他のリージョンと接続されています。プロジェクトAは、Xアカウントのソウルリージョンを使用します。プロジェクトBはYアカウントの東京リージョンを使用します。AWSコマンドラインインターフェイス(AWS CLI)は、プロファイルに複数のアカウントをサポートしています。しかし、これを使用している場合、すべてのコマンドにどのプロファイルを使用するかを`--profile`オプションで指定する必要があります。direnvを使用している場合、AWS CLIの`credentials`ファイルを使用する代わりに、各ディレクトリに環境変数として認証情報を指定するための戦略を使用することができます。
+例えば、2つのプロジェクトを同時に作業していると仮定してみましょう。両方のプロジェクトは、[アマゾンウェブサービス(Amazon Web Service)](https://aws.amazon.com/)を使用するが、別のAWSアカウントの他のリージョンと接続されています。プロジェクトAは、Xアカウントのソウルリージョンを使用します。プロジェクトBはYアカウントの東京リージョンを使用します。AWSコマンドラインインターフェイス(AWS CLI)は、プロファイルに複数のアカウントをサポートしています。しかし、これを使用している場合、すべてのコマンドにどのプロファイルを使用するかを`--profile`オプションで指定する必要があります。direnvを使用している場合、AWS CLIの`credentials`ファイルを使用する代わりに、各ディレクトリに環境変数として認証情報を指定するための戦略を使用することができます。
 
 プロジェクトAのディレクトリには、次のように.envrcファイルを作成します。
 ```shell
@@ -203,7 +203,7 @@ export AWS_PROFILE=ACCOUNT_Y
 このようにdirenvを使用すると、ディレクトリ（プロジェクト）の設定管理がはるかに容易になります。
 
 ## Gitを使用している場合は.gitignoreに追加
-direnvは、プロジェクト単位で使用している場合があります。プロジェクト単位の環境設定や機密データが含まれることがありますので、基本的には.envrcファイルはリポジトリに含まれていないことをお勧めします。襟Gitを使用する場合は.envrc、ファイルを.gitignoreファイルに追加します。また、direnvで慣習的に使用される.direnvディレクトリも追加できます。
+direnvは、プロジェクト単位で使用している場合があります。プロジェクト単位の環境設定や機密データが含まれることがありますので、基本的には.envrcファイルはリポジトリに含まれていないことをお勧めします。Gitを使用する場合は.envrc、ファイルを.gitignoreファイルに追加します。また、direnvで慣習的に使用される.direnvディレクトリも追加できます。
 ```shell
 .envrc
 .direnv
@@ -215,16 +215,16 @@ $ git config --global core.excludesfile ~/.gitignore_global
 $ echo '.envrc' > ~/.gitignore_global
 $ echo '.direnv' > ~/.gitignore_global
 ```
-現在、すべての襟ストアディレクトリからの基本的.envrcと.diernvは無視されます。
+現在、すべてのGitリポジトリからの基本的.envrcと.diernvは無視されます。
 
 # direnv活用：プログラミング言語のバージョン管理
-前はdirenvの環境変数を追加するなど、基本的な使い方について説明しました。direnvは、環境変数を追加する機能に加えて、シェルスクリプトに基づいているので、いくらでも拡張して使用することができます。この中でも、頻繁に使用されている手法の一つは、プログラミング言語のバージョン管理です。多数のプロジェクトを使用する場合などのプログラミング言語でも、複数のバージョンを同時に使用します。これらの問題を解決するために、各言語ごとにrbenv、pyenv、NVM、asdfなど各言語のバージョンを管理するツールが存在します。direnvを使用すると、ディレクトリをベースに、よりきれいにプログラミング言語のバージョン管理が可能になります。ここルビーRuby、PythonのPython、ノード.js Node.js環境を構築する方法を紹介します。
+前はdirenvの環境変数を追加するなど、基本的な使い方について説明しました。direnvは、環境変数を追加する機能に加えて、シェルスクリプトに基づいているので、いくらでも拡張して使用することができます。この中でも、頻繁に使用されている手法の一つは、プログラミング言語のバージョン管理です。多数のプロジェクトを使用する場合などのプログラミング言語でも、複数のバージョンを同時に使用します。これらの問題を解決するために、各言語ごとにrbenv、pyenv、NVM、asdfなど各言語のバージョンを管理するツールが存在します。direnvを使用すると、ディレクトリをベースに、よりきれいにプログラミング言語のバージョン管理が可能になります。ここRuby、PythonのPython、Node.js環境を構築する方法を紹介します。
 
 ## Ruby
-ルビーの場合direnvとruby-installの組み合わせで、特別なロジックなしで簡単にバージョン管理を行うことができます。こここの方法を紹介します。direnvで他にもrbenvとRVMとの組み合わせにも対応しています。
+Rubyの場合direnvと[ruby-install](https://github.com/postmodern/ruby-install)の組み合わせで、特別なロジックなしで簡単にバージョン管理を行うことができます。こここの方法を紹介します。direnvで他にも[rbenvとRVMとの組み合わせにも対応](https://github.com/direnv/direnv/wiki/Ruby)しています。
 
 ### ruby-installでRubyのバージョン管理
-ruby-installは、さまざまなバージョンのRubyのインストールを支援するツールとしてのMac OSとLinuxをサポートします。マックOSを使用する場合、自作アプリを使ってインストールすることができます。
+ruby-installは、さまざまなバージョンのRubyのインストールを支援するツールとしてのMac OSとLinuxをサポートします。Mac OSを使用する場合、自作アプリを使ってインストールすることができます。
 ```shell
 $ brew install ruby-install
 ```
@@ -233,7 +233,7 @@ $ brew install ruby-install
 $ ruby-install --version
 ruby-install: 0.6.1
 ```
-`--latest`にルビー各ディストリビューションの最新バージョンを確認することができます。
+`--latest`にRuby各ディストリビューションの最新バージョンを確認することができます。
 ```shell
 ruby-install --latest
 >>> Downloading latest ruby versions ...
@@ -257,7 +257,7 @@ Stable ruby versions:
   mruby:
     1.4.1
 ```
-ここruby 2.5.1をインストールしてみましょう。ruby-installはルビーのソースコードを直接構築するため、インストールにはかなり長い時間がかかります。
+ここruby 2.5.1をインストールしてみましょう。ruby-installはRubyのソースコードを直接構築するため、インストールにはかなり長い時間がかかります。
 ```shell
 $ ruby-install ruby 2.5.1
 >>> Installing ruby 2.5.1 into /Users/username/.rubies/ruby-2.5.1 ...
@@ -265,36 +265,36 @@ $ ruby-install ruby 2.5.1
 ...
 >>> Successfully installed ruby 2.5.1 into /Users/username/.rubies/ruby-2.5.1
 ```
-インストールを開始するメッセージから推測することができるよう~/.rubies/ruby-<VERSION>に、Rubyがインストールされます。ルビー2.5.1がインストールされていることを確認します。インストールディレクトリの下のbinディレクトリの下にrubyを実行します。
+インストールを開始するメッセージから推測することができるよう~/.rubies/ruby-<VERSION>に、Rubyがインストールされます。Ruby2.5.1がインストールされていることを確認します。インストールディレクトリの下のbinディレクトリの下にrubyを実行します。
 ```shell
 $ ~/.rubies/ruby-2.5.1/bin/ruby --version
 ruby 2.5.1p57 (2018-03-29 revision 63029) [x86_64-darwin17]
 ```
 
-### direnvにルビーのプロジェクトのバージョン管理
-ルビープロジェクトディレクトリに移動して（ない場合は一つ生成します😅）.envrcに次の内容を追加します。
+### direnvにRubyのプロジェクトのバージョン管理
+Rubyプロジェクトディレクトリに移動して（ない場合は一つ生成します😅）.envrcに次の内容を追加します。
 ```shell
 local ruby_dir=$HOME/.rubies/ruby-2.5.1
 load_prefix $ruby_dir
 layout ruby
 ```
-ruby_dirルビーがインストールしたディレクトリのパスです。load_prefixとlayout_rubyはdirenvの標準ライブラリで提供される関数です。load_prefix関数は、パラメータとして指定されたパスの下のディレクトリをPATH、CPATH、LIBRARY_PATHなどの環境変数に登録する役割をします。layout_rubyルビーのジェム（ライブラリ）をプロジェクト単位で管理できるように設定します。
+ruby_dirはRubyがインストールしたディレクトリのパスです。load_prefixとlayout_rubyはdirenvの標準ライブラリで提供される関数です。load_prefix関数は、パラメータとして指定されたパスの下のディレクトリをPATH、CPATH、LIBRARY_PATHなどの環境変数に登録する役割をします。layout_rubyはRubyのジェム（ライブラリ）をプロジェクト単位で管理できるように設定します。
 
-この内容を許可allowし、$PATHを出力します。
+この内容を許可し、`$PATH`を出力します。
 ```shell
 $ echo $PATH
 <CURRENT_DIR>/.direnv/bin:<CURRENT_DIR>/.direnv/ruby/bin:<HOME_DIR>/.rubies/ruby-2.5.1/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin
 ```
-基本的に使用する$PATH以外に、3つのディレクトリが追加されたことを確認することができます。
+基本的に使用する`$PATH`以外に、3つのディレクトリが追加されたことを確認することができます。
 
 - <HOME_DIR>/.rubies/ruby-2.5.1/bin
-    > load_prefixによって追加されたルビーの実行ファイルへのパスです。
+    > load_prefixによって追加されたRubyの実行ファイルへのパスです。
 - <CURRENT_DIR>/.direnv/bin
     > BUNDLE_BIN ディレクトリとして使用されます。
 - <CURRENT_DIR>/.direnv/ruby/bin
     > GEM_HOME ディレクトリとして使用されます。
 
-最初は$PATHに設定のみされているだけで、次の二つのディレクトリは存在しません。下の二つのディレクトリは、ジェムGemや回立ち寄っBundlerを使用するときに自動的に作成されます。ここGemを一つ設置しましょう。
+最初は`$PATH`に設定のみされているだけで、次の二つのディレクトリは存在しません。下の二つのディレクトリは、GemやBundlerを使用するときに自動的に作成されます。ここではGemを一つ設置しましょう。
 ```shell
 $ gem install kramdown
 ```
@@ -316,7 +316,7 @@ $ tree .direnv -L 3
     └── specifications
         └── kramdown-1.17.0.gemspec
 ```
-特に注目すべき点は、.direnv/ruby/bin以下のジェムの実行ファイルがインストールされることです。先$PATHにこのディレクトリが追加されたことを確認することができました。whichでkramdownを見つけてみると、このディレクトリが出てきます。
+特に注目すべき点は、.direnv/ruby/bin以下のジェムの実行ファイルがインストールされることです。先`$PATH`にこのディレクトリが追加されたことを確認することができました。whichでkramdownを見つけてみると、このディレクトリが出てきます。
 ```shell
 $ which kramdown
 <CURRENT_DIR>/.direnv/ruby/bin/kramdown
@@ -325,13 +325,13 @@ $ kramdown --version
 1.17.0
 ```
 
-### direnvと回立ち寄り設定
-Rubyで多く使用されて依存性管理の回立ち寄っBundlerもルビージェムに配布されます。direnvでディレクトリにプロジェクトの環境を構築すれば、bundle実行ファイルが存在しません。Mac OSの場合、基本的に、システムにルビーがインストールされています。この状態でwhichのbundleを探してみると、システムにインストールされてbundleのパスを返します。
+### direnvとBundler設定
+Rubyで多く使用されて依存性管理の[Bundler](https://bundler.io/)もRubyジェムに配布されます。direnvでディレクトリにプロジェクトの環境を構築すれば、bundle実行ファイルが存在しません。Mac OSの場合、基本的に、システムにRubyがインストールされています。この状態でwhichのbundleを探してみると、システムにインストールされてbundleのパスを返します。
 ```shell
 $ which bundle
 /usr/local/bin/bundle
 ```
-一度立ち寄っては$GEM_HOMEと$BUNDLE_BIN環境変数を参照するので、このbundleをそのまま使用しても、現在のディレクトリの.direnv下に、通常ジェムをインストールします。しかし、これは、システム環境にインストールされて一度立ち寄っを使用するため、意図しない問題を発生させることができます。*
+一度立ち寄っては`$GEM_HOME`と`$BUNDLE_BIN`環境変数を参照するので、このbundleをそのまま使用しても、現在のディレクトリの.direnv下に、通常ジェムをインストールします。しかし、これは、システム環境にインストールされて一度立ち寄っを使用するため、意図しない問題を発生させることができます。
 
 したがって、明示的に一度立ち寄ってをインストールすることをお勧めします。
 ```shell
@@ -341,7 +341,7 @@ Successfully installed bundler-1.16.3
 $ which bundle
 <CURRENT_DIR>/.direnv/ruby/bin/bundle
 ```
-bundleのパスが現在のディレクトリの下に変わったことを確認することができます。これは、現在$PATH上.direnv/ruby/binの優先順位が/usr/local/binより高いからです。
+bundleのパスが現在のディレクトリの下に変わったことを確認することができます。これは、現在`$PATH`上.direnv/ruby/binの優先順位が/usr/local/binより高いからです。
 
 今回は一度立ち寄っを使用してパッケージをインストールしてみましょう。次のようにGemfile作成します。
 ```shell
@@ -365,17 +365,17 @@ $ bundle info sass
       Path: <CURRENT_DIR>/.direnv/ruby/gems/sass-3.5.7
 ```
 
-先にジェムを使ってインストールした場合と同様に、.direnv/ruby/gems/下にジェムがインストールされます。ジェムとしてインストールする場合.direnv/ruby/bin、ディレクトリのみパッケージの実行ファイルが追加されます一度立ち寄ってインストールする場合$BUNDLE_BINに該当する.direnv/binにも同じファイルが追加コピーされます。$BUNDLE_BINは$GEM_HOMEより優先順位が高くなります。
+先にジェムを使ってインストールした場合と同様に、.direnv/ruby/gems/下にジェムがインストールされます。ジェムとしてインストールする場合.direnv/ruby/bin、ディレクトリのみパッケージの実行ファイルが追加されます一度立ち寄ってインストールする場合`$BUNDLE_BIN`に該当する.direnv/binにも同じファイルが追加コピーされます。`$BUNDLE_BIN`は`$GEM_HOME`より優先順位が高くなります。
 ```shell
 $ which sass
 <CURRENT_DIR>/.direnv/bin/sass
 ```
-$BUNDLE_BINパスが出力されることを確認することができます。direnvと一度立ち寄っを使用すると、もう一つの利点があります。複数のプロジェクト間でのRubyパッケージを共有している場合は、現在のプロジェクトに固定されたジェムの実行ファイルを使用するためのbundle execコマンドを使用します。しかし、direnvを使用している場合、上記のように$BUNDLE_BIN、この$PATH最も前に登録されていてbundle exec使用していなくても、これを使用したのと同じ効果を見ることができます。概念はるかに単純です。
+`$BUNDLE_BIN`パスが出力されることを確認することができます。direnvと一度立ち寄っを使用すると、もう一つの利点があります。複数のプロジェクト間でのRubyパッケージを共有している場合は、現在のプロジェクトに固定されたジェムの実行ファイルを使用するための`bundle exec`コマンドを使用します。しかし、direnvを使用している場合、上記のように`$BUNDLE_BIN`が`$PATH`の最も前に登録されていて`bundle exec`使用していなくても、これを使用したのと同じ効果を見ることができます。概念はるかに単純です。
 
 ### use_ruby 関数をdirenvグローバル設定ファイルに登録する
 direnvでは、各ディレクトリに作成する.envrc以外に、グローバル設定ファイルである~/.direnvrcがサポートします。
 
-先にルビーのプロジェクトの設定のために三行の.envrcを作成しました。
+先にRubyのプロジェクトの設定のために三行の.envrcを作成しました。
 ```shell
 local ruby_dir=$HOME/.rubies/ruby-2.5.1
 load_prefix $ruby_dir
@@ -393,25 +393,25 @@ use_ruby() {
 ```shell
 use ruby 2.5.1
 ```
-use_ruby関数は、direnv環境でuse rubyのように使用することができます。そして引数にはRubyのバージョンを渡します。この内容を許可してルビーのパスを確認します。
+use_ruby関数は、direnv環境でuse rubyのように使用することができます。そして引数にはRubyのバージョンを渡します。この内容を許可してRubyのパスを確認します。
 ```shell
 $ direnv allow
 $ which ruby
 ~/.rubies/ruby-2.5.1/bin/ruby
 ```
-ルビー2.5.1バージョンを見つけることを確認することができます。これまでの作業から推測することができるが、他のバージョンのRubyを使用しても同じです。たとえばruby-install ruby 2.4.4にルビー2.4.4バージョンをインストールしたと仮定してみましょう。特定のプロジェクトのディレクトリで2.4.4バージョンのルビーを使用したい場合は以下のように.envrcファイルを作成します。
+Ruby 2.5.1バージョンを見つけることを確認することができます。これまでの作業から推測することができるが、他のバージョンのRubyを使用しても同じです。たとえばruby-install ruby 2.4.4にRuby2.4.4バージョンをインストールしたと仮定してみましょう。特定のプロジェクトのディレクトリで2.4.4バージョンのRubyを使用したい場合は以下のように.envrcファイルを作成します。
 ```shell
 use ruby 2.4.4
 ```
-このディロク電池でルビーを検索します。
+このディロク電池でRubyを検索します。
 ```shell
 $ which ruby
 ~/.rubies/ruby-2.4.4/bin/ruby
 ```
-設定したとおりルビー2.4.4バージョンを使用しています。
+設定したとおりRuby2.4.4バージョンを使用しています。
 
 ## Python
-Pythonのとdirenvを組み合わせて使用する場合pyenvとvirtualenvを使用します。pyenvは、Pythonのバージョン管理用に使用してvirtualenvは、プロジェクトの環境を管理する目的で使用します。
+Pythonのとdirenvを組み合わせて使用する場合[pyenv](https://github.com/pyenv/pyenv)と[virtualenv](https://github.com/pypa/virtualenv)を使用します。pyenvは、Pythonのバージョン管理用に使用してvirtualenvは、プロジェクトの環境を管理する目的で使用します。
 
 Mac OSの場合自作アプリを使ってpyenvをインストールすることができます。ここpyenvをインストールして、Python 3の最新バージョンをインストールします。pyenvは、Pythonをソースから直接ビルドするため、インストールに時間がかかります。
 ```shell
@@ -420,14 +420,14 @@ $ pyenv install 3.7.0
 ...
 Installed Python-3.7.0 to /Users/nacyot/.pyenv/versions/3.7.0
 ```
-pyenvは~/.pyenv下にバージョンごとに、Pythonをインストールします。pyenvプログラム自体がPythonのバージョン管理の役割を果たします。direnvと一緒に使用する場合は、単にPythonのバージョンをインストールするためにのみ使用します。
+pyenvは`~/.pyenv`下にバージョンごとに、Pythonをインストールします。pyenvプログラム自体がPythonのバージョン管理の役割を果たします。direnvと一緒に使用する場合は、単にPythonのバージョンをインストールするためにのみ使用します。
 
 このバージョンのdirenvは内部的にvirtualenvを使って、特定のディレクトリのPythonのプロジェクトをセットアップします。したがって、使用するPythonのバージョンのpipでvirtualenvを事前にインストールしておく必要があります。
 ```shell
 $ ~/.pyenv/versions/3.7.0/bin/pip install virtualenv
 Successfully installed virtualenv-16.0.0
 ```
-次に、Pythonのプロジェクトをセットアップできるように、ファイルにuse_python関数を定義します。
+次に、Pythonのプロジェクトをセットアップできるように、ファイルに`use_python`関数を定義します。
 ```shell
 use_python() {
   local python_root=$HOME/.pyenv/versions/$1
@@ -439,7 +439,7 @@ Pythonのプロジェクトディレクトリの下に.envrcファイルを作�
 ```shell
 use python 3.7.0
 ```
-この内容を許可allowます。初めてuse pythonのロードとdirenvが自動的に現在のディレクトリのvirutalenv環境を構築できます。
+この内容を許可ます。初めてuse pythonのロードとdirenvが自動的に現在のディレクトリのvirutalenv環境を構築できます。
 ```shell
 $ direnv allow
 direnv: loading .envrc
@@ -455,7 +455,7 @@ done.
 direnv: export +CPATH +LD_LIBRARY_PATH +LIBRARY_PATH +MANPATH +PKG_CONFIG_PATH +VIRTUAL_ENV ~PATH
 ```
 
-virtualenvは通常virutalenvwrapperと共に使用され、この場合、すべてのPythonの仮想環境（virtualenv）が~/.virtualenvs下から管理されます。一方、direnvを使用している場合は、プロジェクトディレクトリの.direnv下に、仮想環境が作成されます。
+virtualenvは通常[virutalenvwrapper](https://github.com/bernardofire/virtualenvwrapper)と共に使用され、この場合、すべてのPythonの仮想環境（virtualenv）が'~/.virtualenvs'下から管理されます。一方、direnvを使用している場合は、プロジェクトディレクトリの.direnv下に、仮想環境が作成されます。
 
 treeを使用して、.direnvディレクトリの構造を確認します。
 ```shell
@@ -478,7 +478,7 @@ $ which pip
 このディレクトリからpipのPythonのパッケージをインストールすると、同様に.direnv/python-3.7.0/lib/python3.7/site-packages/下にインストールされます。
 
 ## Node.js
-Node.jsでは、バージョン管理ツールをNVMを多く使用しています。NVMの場合、シェルスクリプトに基づいて作成されていて使用するには、シェルの追加の設定が必要です。direnvを使用している場合は、バージョン管理機能を直接使用する必要がないので、単純にNode.jsの特定のバージョンをインストールする用途であれば、nodebrewをお勧めします。マックOSを使用する場合、自作アプリとしてインストールすることができます。さらに、ソースコードをダウンロードするためのディレクトリを作成します。
+Node.jsでは、バージョン管理ツールを[NVM](https://github.com/creationix/nvm)を多く使用しています。NVMの場合、シェルスクリプトに基づいて作成されていて使用するには、シェルの追加の設定が必要です。direnvを使用している場合は、バージョン管理機能を直接使用する必要がないので、単純にNode.jsの特定のバージョンをインストールする用途であれば、[nodebrew](https://github.com/hokaccha/nodebrew)をお勧めします。Mac OSを使用する場合、自作アプリとしてインストールすることができます。さらに、ソースコードをダウンロードするためのディレクトリを作成します。
 ```shell
 $ brew install nodebrew
 $ mkdir -p ~/.nodebrew/src
@@ -492,7 +492,7 @@ Installed successfully
 ```
 10.7.0バージョンがインストールされました。
 
-今.envrcのNodeをセットアップします。direnvの標準ライブラリには、use_nodeが定義されています。したがって、RubyやPythonのとは異なり、Node.jsの場合~/.direnvrcにuse_node関数を定義しなくてもされます。use_node関数の場合、NodeがインストールされてパスをNODE_VERSIONS環境変数で指定します。したがって、シェルの設定ファイルや.envrc、この環境変数を定義する必要があります。また、バージョン名の前に付くプレフィックスをNODE_VERSION_PREFIX指定できます。ここでは、環境変数を.envrc定義します。layout_nodeも追加できます。
+今.envrcのNodeをセットアップします。direnvの標準ライブラリには、use_nodeが定義されています。したがって、RubyやPythonのとは異なり、Node.jsの場合`~/.direnvrc`に`use_node`関数を定義しなくてもされます。use_node関数の場合、Nodeがインストールされてパスを`NODE_VERSIONS`環境変数で指定します。したがって、シェルの設定ファイルや.envrc、この環境変数を定義する必要があります。また、バージョン名の前に付くプレフィックスを`NODE_VERSION_PREFIX`指定できます。ここでは、環境変数を.envrc定義します。`layout_node`も追加できます。
 ```shell
 export NODE_VERSIONS=$HOME/.nodebrew/node/
 export NODE_VERSION_PREFIX=v
@@ -512,13 +512,13 @@ $ which npm
 NodeBrewにインストールされたNodeを見つけることを確認することができます。
 
 ## 他の言語
-direnvストアのウィキでは高go、オルレンErlang、HaskellでHaskell、パールPerlなどの他の言語の設定法も扱っています。direnvで直接サポートしていなくても、use_xxx私layout_xxxは、単にシェル関数であるため、直接作って使用することもできます。
+direnvストアのウィキでは[go](https://github.com/direnv/direnv/wiki/golang)、[Erlang](https://github.com/direnv/direnv/wiki/Erlang)、[Haskell](https://github.com/direnv/direnv/wiki/Haskell)、[Perl](https://github.com/direnv/direnv/wiki/Perl)などの他の言語の設定法も扱っています。direnvで直接サポートしていなくても、`use_xxx`や`layout_xxx`は、単にシェル関数であるため、直接作って使用することもできます。
 
 ## その他の活用法
 上記で述べた内容に加えて、direnvを使用するために役立ついくつかのものをいくつかまとめてみました。
 
 ## グローバル設定ファイル.direnvrc
-プログラミング言語設定で扱ったように.envrc、ファイルをロードするときに、常に最初に~/.direnvrcファイルを読み取ります。このファイルに.envrcで共通に使用ヘルパー関数を定義したり、常に読むべき内容を追加しておくことができます。
+プログラミング言語設定で扱ったように.envrc、ファイルをロードするときに、常に最初に`~/.direnvrc`ファイルを読み取ります。このファイルに.envrcで共通に使用ヘルパー関数を定義したり、常に読むべき内容を追加しておくことができます。
 
 ## dotenvファイルのインポート
 direnvでdotenv形式の環境変数の設定ファイルを読み込むことができます。次の内容を持つ.envと仮定してみましょう。
@@ -570,11 +570,11 @@ HELLO=world
 source_up他にもsource_env <DIR>関数を使用して、別のディレクトリの.envを読んで来ることができます。
 
 ## direnv標準ライブラリ
-direnvに.envrcで使用できる標準ライブラリが用意されています。この記事で取り上げたlayout_node、source_up、dotenv関数もここに定義されています。他の関数については、公式リポジトリのstdlib.shファイルを参照してください。
+direnvに.envrcで使用できる標準ライブラリが用意されています。この記事で取り上げた`layout_node`、`source_up`、`dotenv`関数もここに定義されています。他の関数については、公式リポジトリの[stdlib.shファイルを参照](https://github.com/direnv/direnv/blob/master/stdlib.sh)してください。
 
 # おわりに
-開発者は、コマンドラインインターフェイスを愛用します。それだけシェルの環境を構築するための様々な試みがありました。シェル環境の場合、代表的にautoenv、dotenv、direnvのようなツールがあって、プログラミング言語の場合、上記で述べたrbenv、RVM、NVM、pyenv、virtualenvすべてのシェル環境を扱うためのツールとすることができます。direnvは、ディレクトリごとにシェル環境を設定することができ、さらにとして、よりシンプルに、この問題にアプローチしています。direnvが万能ではないが、プロジェクトごとにシェル環境を構築することができるように支援します。楽しいコマンドラインライフに少しでも役立つことを願って。🎶
+開発者は、コマンドラインインターフェイスを愛用します。それだけシェルの環境を構築するための様々な試みがありました。シェル環境の場合、代表的に[autoenv](https://github.com/kennethreitz/autoenv)、[dotenv](https://github.com/bkeepers/dotenv)、direnvのようなツールがあって、プログラミング言語の場合、上記で述べたrbenv、RVM、NVM、pyenv、virtualenvすべてのシェル環境を扱うためのツールとすることができます。direnvは、ディレクトリごとにシェル環境を設定することができ、さらにとして、よりシンプルに、この問題にアプローチしています。direnvが万能ではないが、プロジェクトごとにシェル環境を構築することができるように支援します。楽しいコマンドラインライフに少しでも役立つことを願ってます。
 
-# より読み物
+# 参考URL
 - [direnv公式ストア](https://github.com/direnv/direnv)
 - [フォルダごとの環境管理のためのdirenv | Outsider's Dev Story](https://blog.outsider.ne.kr/1306)
