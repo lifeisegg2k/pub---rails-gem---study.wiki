@@ -1,4 +1,4 @@
-# Ruby、Pythonの、ノード（Node）開発環境の構築
+# Ruby、Python、Node.jsの開発環境の構築
 [元文](https://www.44bits.io/ko/post/direnv_for_managing_directory_environment)
 ## はじめ
 コンピュータを使用している環境は大きくグラフィカルユーザーインターフェイス(GUI、Graphical User Interface)とコマンドラインインターフェイス(CLI、Command Line Interface)に分けます。プログラマやシステム管理者は、GUIに劣らずCLI環境を頻繁に使用します。シェルは、コマンドラインから対話的にコマンドを実行できるように支援するプログラムでCLIと同義といっていいほどの地位を持っています。
@@ -13,7 +13,7 @@
 direnvを使用するには、最初にインストールをして、シェルに応じて適宜設定する必要があります。
 
 ## インストールと設定
-Mac OSを使用する場合、自作アプリを使って簡単にインストールすることができます。
+MacOSを使用する場合、自作アプリを使って簡単にインストールすることができます。
 ```shell
 $ brew install direnv
 ```
@@ -162,7 +162,7 @@ HELLO=world
 また、環境変数が追加されたことを確認することができます。
 
 > ## direnv exec
-> direnvは、特定のディレクトリに移動しなくても、そのディレクトリの環境を使用できる `exec [DIR] [COMMAND]`コマンドを提供しています。
+> direnvは、特定のディレクトリに移動しなくても、そのディレクトリの環境を使用できる `exec <DIR> <COMMAND>`コマンドを提供しています。
 > ```shell
 > $ direnv exec ./direnv printenv | grep HELLO
 > direnv: loading direnv/.envrc
@@ -224,7 +224,7 @@ $ echo '.direnv' > ~/.gitignore_global
 Rubyの場合direnvと[ruby-install](https://github.com/postmodern/ruby-install)の組み合わせで、特別なロジックなしで簡単にバージョン管理を行うことができます。こここの方法を紹介します。direnvで他にも[rbenvとRVMとの組み合わせにも対応](https://github.com/direnv/direnv/wiki/Ruby)しています。
 
 ### ruby-installでRubyのバージョン管理
-ruby-installは、さまざまなバージョンのRubyのインストールを支援するツールとしてのMac OSとLinuxをサポートします。Mac OSを使用する場合、自作アプリを使ってインストールすることができます。
+ruby-installは、さまざまなバージョンのRubyのインストールを支援するツールとしてのMacOSとLinuxをサポートします。MacOSを使用する場合、自作アプリを使ってインストールすることができます。
 ```shell
 $ brew install ruby-install
 ```
@@ -326,7 +326,7 @@ $ kramdown --version
 ```
 
 ### direnvとBundler設定
-Rubyで多く使用されて依存性管理の[Bundler](https://bundler.io/)もRubyジェムに配布されます。direnvでディレクトリにプロジェクトの環境を構築すれば、bundle実行ファイルが存在しません。Mac OSの場合、基本的に、システムにRubyがインストールされています。この状態でwhichのbundleを探してみると、システムにインストールされてbundleのパスを返します。
+Rubyで多く使用されて依存性管理の[Bundler](https://bundler.io/)もRubyジェムに配布されます。direnvでディレクトリにプロジェクトの環境を構築すれば、bundle実行ファイルが存在しません。MacOSの場合、基本的に、システムにRubyがインストールされています。この状態でwhichのbundleを探してみると、システムにインストールされてbundleのパスを返します。
 ```shell
 $ which bundle
 /usr/local/bin/bundle
@@ -413,7 +413,7 @@ $ which ruby
 ## Python
 Pythonのとdirenvを組み合わせて使用する場合[pyenv](https://github.com/pyenv/pyenv)と[virtualenv](https://github.com/pypa/virtualenv)を使用します。pyenvは、Pythonのバージョン管理用に使用してvirtualenvは、プロジェクトの環境を管理する目的で使用します。
 
-Mac OSの場合自作アプリを使ってpyenvをインストールすることができます。ここpyenvをインストールして、Python 3の最新バージョンをインストールします。pyenvは、Pythonをソースから直接ビルドするため、インストールに時間がかかります。
+MacOSの場合自作アプリを使ってpyenvをインストールすることができます。ここpyenvをインストールして、Python 3の最新バージョンをインストールします。pyenvは、Pythonをソースから直接ビルドするため、インストールに時間がかかります。
 ```shell
 $ brew install pyenv
 $ pyenv install 3.7.0
@@ -478,7 +478,7 @@ $ which pip
 このディレクトリからpipのPythonのパッケージをインストールすると、同様に.direnv/python-3.7.0/lib/python3.7/site-packages/下にインストールされます。
 
 ## Node.js
-Node.jsでは、バージョン管理ツールを[NVM](https://github.com/creationix/nvm)を多く使用しています。NVMの場合、シェルスクリプトに基づいて作成されていて使用するには、シェルの追加の設定が必要です。direnvを使用している場合は、バージョン管理機能を直接使用する必要がないので、単純にNode.jsの特定のバージョンをインストールする用途であれば、[nodebrew](https://github.com/hokaccha/nodebrew)をお勧めします。Mac OSを使用する場合、自作アプリとしてインストールすることができます。さらに、ソースコードをダウンロードするためのディレクトリを作成します。
+Node.jsでは、バージョン管理ツールを[NVM](https://github.com/creationix/nvm)を多く使用しています。NVMの場合、シェルスクリプトに基づいて作成されていて使用するには、シェルの追加の設定が必要です。direnvを使用している場合は、バージョン管理機能を直接使用する必要がないので、単純にNode.jsの特定のバージョンをインストールする用途であれば、[nodebrew](https://github.com/hokaccha/nodebrew)をお勧めします。MacOSを使用する場合、自作アプリとしてインストールすることができます。さらに、ソースコードをダウンロードするためのディレクトリを作成します。
 ```shell
 $ brew install nodebrew
 $ mkdir -p ~/.nodebrew/src
@@ -567,9 +567,10 @@ HELLO=world
 ```
 通常、親ディレクトリの.envrcファイルを読み込みます。
 
-source_up他にもsource_env <DIR>関数を使用して、別のディレクトリの.envを読んで来ることができます。
+`source_up`他にも`source_env <DIR>`関数を使用して、別のディレクトリの.envを読んで来ることができます。
 
 ## direnv標準ライブラリ
+
 direnvに.envrcで使用できる標準ライブラリが用意されています。この記事で取り上げた`layout_node`、`source_up`、`dotenv`関数もここに定義されています。他の関数については、公式リポジトリの[stdlib.shファイルを参照](https://github.com/direnv/direnv/blob/master/stdlib.sh)してください。
 
 # おわりに
